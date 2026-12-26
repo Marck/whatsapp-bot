@@ -1,0 +1,14 @@
+services:
+  whatsapp-bot:
+    build: .
+    image: whatsapp-bot
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - session:/data
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  session:
