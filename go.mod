@@ -3,7 +3,7 @@ module github.com/marck/whatsapp-bot
 go 1.27.5
 
 require (
-	github.com/mdp/qrterminal/v3 v3.2.1
+	github.com/mdp/qrterminal/v4 v4.0.0
 	github.com/mdp/qrterminal/v4 v4.0.0
 	go.mau.fi/whatsmeow v0.0.0-20261222190848-64f7de68a738
 	modernc.org/sqlite v1.64.0
