@@ -44,7 +44,7 @@ jobs:
       - name: Lint
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
-          version: v2.14.0
+          version: v2.16.0
 
       - name: Build and scan the image
         uses: Marck/actions/build-image@6502506a809203f39b98ee75dcafbc9483317cdc # v1.4.0
