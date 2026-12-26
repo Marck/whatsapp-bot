@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+    paths: &paths
+      - "**.go"
+      - "go.mod"
+      - "go.sum"
+      - "Dockerfile"
+      - ".dockerignore"
+      - ".github/workflows/ci.yml"
+  # Renovate merges small updates without a PR, once this passes on its branch.
+  push:
+    branches: ["renovate/**"]
+    paths: *paths
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    # A Renovate PR already has the run of its branch.
+    if: github.event_name != 'pull_request' || !startsWith(github.head_ref, 'renovate/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: Check go.mod and go.sum
+        run: go mod tidy -diff
+
+      - name: Test
+        run: go vet ./... && go test -race ./...
+
+      - name: Lint
+        uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
+        with:
+          version: v2.14.0
+
+      - name: Build and scan the image
+        uses: Marck/actions/build-image@6502506a809203f39b98ee75dcafbc9483317cdc # v1.4.0
+        with:
+          image: ghcr.io/marck/whatsapp-bot

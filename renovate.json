@@ -2,5 +2,16 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>Marck/renovate-config"
+  ],
+  "postUpdateOptions": [
+    "gomodTidy",
+    "gomodUpdateImportPaths"
+  ],
+  "packageRules": [
+    {
+      "description": "whatsmeow upgrades the session file one way, and the tests never talk to WhatsApp. So a person decides when to take an update.",
+      "matchPackageNames": ["go.mau.fi/whatsmeow"],
+      "automerge": false
+    }
   ]
 }
