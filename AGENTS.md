@@ -32,6 +32,8 @@ golangci-lint run
 docker build -t whatsapp-bot .
 ```
 
+CI (`.github/workflows/ci.yml`) runs the same checks and an image scan on every pull request that touches the code.
+
 No Go installed? Run the tests with `docker run --rm -v "$PWD":/src -w /src golang:1.27.5 go test ./...`.
 
 ## How it works
